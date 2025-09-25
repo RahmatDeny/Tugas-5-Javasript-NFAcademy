@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Produk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .product-list {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .product-list h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .product-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .product-detail {
+            color: #555;
+        }
+
+        .product-detail strong {
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .product-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .actions {
+                justify-content: center;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Sistem Manajemen Produk</h1>
+        
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalProducts">0</div>
+                <div class="stat-label">Total Produk</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalValue">Rp 0</div>
+                <div class="stat-label">Total Nilai</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgPrice">Rp 0</div>
+                <div class="stat-label">Rata-rata Harga</div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <h2>➕ Tambah Produk Baru</h2>
+            <div class="form-group">
+                <label for="productName">Nama Produk:</label>
+                <input type="text" id="productName" placeholder="Masukkan nama produk...">
+            </div>
+            <div class="form-group">
+                <label for="productPrice">Harga Produk (Rp):</label>
+                <input type="number" id="productPrice" min="0" placeholder="Masukkan harga produk...">
+            </div>
+            <button class="btn" onclick="tambahProduk()">🛒 Tambah Produk</button>
+            <button class="btn btn-danger" onclick="hapusSemuaProduk()">🗑️ Hapus Semua</button>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-list">
+            <h2>📋 Daftar Produk</h2>
+            <div id="productContainer"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // **Data Produk dengan minimal 5 item awal**
+        let productList = [
+            { id: 1, nama: "Laptop Gaming", harga: 15000000 },
+            { id: 2, nama: "Smartphone Premium", harga: 8000000 },
+            { id: 3, nama: "Tablet Pro", harga: 12000000 },
+            { id: 4, nama: "Headphone Wireless", harga: 2500000 },
+            { id: 5, nama: "Smartwatch", harga: 4000000 }
+        ];
+
+        // Event Listener untuk efisiensi kode
+        const eventHandler = {
+            // Menambahkan event listener untuk Enter key
+            init() {
+                document.getElementById('productName').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') tambahProduk();
+                });
+                document.getElementById('productPrice').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') tambahProduk();
+                });
+            }
+        };
+
+        // **Menambahkan Produk dengan Destructuring**
+        function tambahProduk() {
+            const nama = document.getElementById('productName').value.trim();
+            const harga = parseInt(document.getElementById('productPrice').value);
+
+            if (!nama || !harga || harga <= 0) {
+                showNotification('❌ Mohon lengkapi data produk dengan benar!', 'error');
+                return;
+            }
+
+            const newProduct = {
+                id: productList.length > 0 ? Math.max(...productList.map(p => p.id)) + 1 : 1,
+                nama,
+                harga
+            };
+
+            productList = [...productList, newProduct];
+            
+            // Reset form
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            
+            tampilkanProduk();
+            updateStatistics();
+            showNotification(`✅ Produk "${nama}" berhasil ditambahkan!`, 'success');
+        }
+
+        // **Menghapus Produk dengan Rest Parameter**
+        function hapusProduk(id) {
+            const product = productList.find(p => p.id === id);
+            if (product) {
+                productList = productList.filter(p => p.id !== id);
+                tampilkanProduk();
+                updateStatistics();
+                showNotification(`🗑️ Produk "${product.nama}" berhasil dihapus!`, 'success');
+            }
+        }
+
+        // **Menampilkan Semua Produk**
+        function tampilkanProduk() {
+            const container = document.getElementById('productContainer');
+            
+            if (productList.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i>📦</i>
+                        <h3>Belum ada produk</h3>
+                        <p>Tambahkan produk pertama Anda!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = productList.map(({ id, nama, harga }) => `
+                <div class="product-card">
+                    <div class="product-info">
+                        <div class="product-detail">
+                            <strong>ID:</strong>
+                            #${id}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Nama:</strong>
+                            ${nama}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Harga:</strong>
+                            <span class="price">Rp ${harga.toLocaleString('id-ID')}</span>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-danger btn-small" onclick="hapusProduk(${id})">
+                                🗑️ Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // **Menghapus Semua Produk**
+        function hapusSemuaProduk() {
+            if (productList.length === 0) {
+                showNotification('⚠️ Tidak ada produk untuk dihapus!', 'warning');
+                return;
+            }
+            
+            if (confirm('🚨 Apakah Anda yakin ingin menghapus semua produk?')) {
+                productList = [];
+                tampilkanProduk();
+                updateStatistics();
+                showNotification('🗑️ Semua produk berhasil dihapus!', 'success');
+            }
+        }
+
+        // Update Statistics
+        function updateStatistics() {
+            const total = productList.length;
+            const totalValue = productList.reduce((sum, product) => sum + product.harga, 0);
+            const avgPrice = total > 0 ? totalValue / total : 0;
+
+            document.getElementById('totalProducts').textContent = total;
+            document.getElementById('totalValue').textContent = `Rp ${totalValue.toLocaleString('id-ID')}`;
+            document.getElementById('avgPrice').textContent = `Rp ${Math.round(avgPrice).toLocaleString('id-ID')}`;
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Inisialisasi aplikasi
+        window.addEventListener('DOMContentLoaded', () => {
+            eventHandler.init();
+            tampilkanProduk();
+            updateStatistics();
+            showNotification('🎉 Sistem Manajemen Produk siap digunakan!', 'success');
+        });
+
+        // Demo functions
+        function demoTambahProduk() {
+            const demoProducts = [
+                { nama: "Mouse Gaming RGB", harga: 750000 },
+                { nama: "Keyboard Mechanical", harga: 1200000 },
+                { nama: "Monitor 4K", harga: 6500000 }
+            ];
+            
+            const randomProduct = demoProducts[Math.floor(Math.random() * demoProducts.length)];
+            document.getElementById('productName').value = randomProduct.nama;
+            document.getElementById('productPrice').value = randomProduct.harga;
+        }
+
+        // Export functions for testing
+        window.productManager = {
+            tambahProduk,
+            hapusProduk,
+            tampilkanProduk,
+            hapusSemuaProduk,
+            getProductList: () => [...productList],
+            getTotalValue: () => productList.reduce((sum, p) => sum + p.harga, 0)
+        };
+    </script>
+</body>
+</html>
